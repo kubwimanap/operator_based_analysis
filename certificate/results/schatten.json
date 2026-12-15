@@ -1,0 +1,7 @@
+{
+ "pairs_tested": 88147,
+ "violations": 0,
+ "mixed_strictly_sharper": 60671,
+ "only_mixed_applies": 5848,
+ "random_projectors_beating_rounding": 0
+}

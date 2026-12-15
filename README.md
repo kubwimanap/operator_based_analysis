@@ -1,6 +1,6 @@
 # Quadratic perturbation bounds for orthogonal projectors on the Grassmann manifold
 
-> **Update (November 2026).** The revised manuscript *Sharp residual certificates for projector iterates on the Grassmann manifold under numerical perturbations* replaces the experiments below. Its code, data and results (30 seeds, all tables and figures) are in [`certificate/`](certificate/README.md). The material below belongs to the earlier preprint version and is kept unchanged for reference.
+> **Update (December 2026, release 1.1.0).** The manuscript *Sharp residual certificates for approximate orthogonal projectors: density-matrix purification and lazy re-projection* replaces the experiments below. Its code, data and results (all tables and figures) are in [`certificate/`](certificate/README.md). The material below belongs to the earlier preprint version and is kept unchanged for reference.
 
 
 Code for the numerical experiments in

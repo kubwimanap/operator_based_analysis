@@ -1,16 +1,39 @@
 {
-  "title": "Code and data for: Sharp residual certificates for projector iterates on the Grassmann manifold under numerical perturbations",
+  "title": "Code and data for: Sharp residual certificates for approximate orthogonal projectors: density-matrix purification and lazy re-projection",
   "upload_type": "software",
-  "description": "<p>Code, data and scripts that reproduce every table and figure of the manuscript <em>Sharp residual certificates for projector iterates on the Grassmann manifold under numerical perturbations</em> (P. Kubwimana, B. P. Reddy, J. M. Mkenyeleye), submitted to Quaestiones Mathematicae. See the folder <code>certificate</code> and its README. The folders <code>matlab</code>, <code>python</code> and <code>results</code> belong to the related preprint (doi:10.21203/rs.3.rs-10428281/v1).</p>",
+  "description": "<p>Code, data and scripts that reproduce every table, figure and numerical statement of the manuscript <em>Sharp residual certificates for approximate orthogonal projectors: density-matrix purification and lazy re-projection</em> (P. Kubwimana, B. P. Reddy, J. M. Mkenyeleye), submitted to Afrika Matematika. See the folder <code>certificate</code> and its README. The folders <code>matlab</code>, <code>python</code> and <code>results</code> belong to the related preprint (doi:10.21203/rs.3.rs-10428281/v1).</p>",
   "creators": [
-    {"name": "Kubwimana, Pascal", "affiliation": "University of Dodoma; Catholic University of Rwanda", "orcid": "0009-0008-5610-6855"},
-    {"name": "Reddy, B. Prabhakar", "affiliation": "University of Dodoma"},
-    {"name": "Mkenyeleye, Jason M.", "affiliation": "University of Dodoma"}
+    {
+      "name": "Kubwimana, Pascal",
+      "affiliation": "University of Dodoma; Catholic University of Rwanda",
+      "orcid": "0009-0008-5610-6855"
+    },
+    {
+      "name": "Reddy, B. Prabhakar",
+      "affiliation": "University of Dodoma"
+    },
+    {
+      "name": "Mkenyeleye, Jason M.",
+      "affiliation": "University of Dodoma"
+    }
   ],
   "license": "MIT",
   "access_right": "open",
-  "keywords": ["Grassmann manifold", "orthogonal projector", "idempotency residual", "nearest projector", "rounding error analysis", "Riemannian optimization"],
+  "keywords": [
+    "Grassmann manifold",
+    "orthogonal projector",
+    "idempotency residual",
+    "nearest projector",
+    "rounding error analysis",
+    "Riemannian optimization",
+    "density-matrix purification"
+  ],
   "related_identifiers": [
-    {"identifier": "10.21203/rs.3.rs-10428281/v1", "relation": "references", "scheme": "doi"}
-  ]
+    {
+      "identifier": "10.21203/rs.3.rs-10428281/v1",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "version": "1.1.0"
 }

@@ -3,7 +3,9 @@ baselines (McWeeny purification, periodic re-projection, frame-based QR retracti
 wall-clock timing with 10 seeds, the shift lemma, and the accuracy theorem.
 Usage: python exps2.py <baselines|time2|shift|accuracy> [--seeds N]"""
 import argparse, json, os, time
+import sys
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # find exps.py from any working directory
 from exps import (U64, OUT, cert_skip, dist_to_projectors, random_frame, ms, _mu_shift, _problem, gamma)
 
 
@@ -31,6 +33,7 @@ def run(A, p, P0, eta, tau, policy, shift, tol, maxit, Pstar, rng, monitor=True,
         E = eta * (G + G.T); eps = float(np.linalg.norm(E))
         if eps / eta < tol:
             break
+        pn_old = float(np.linalg.norm(P))
         P = P + E; P = 0.5 * (P + P.T); exact = False; PPc = None
         do = False
         if policy == "always":
@@ -41,14 +44,14 @@ def run(A, p, P0, eta, tau, policy, shift, tol, maxit, Pstar, rng, monitor=True,
             do = (k + 1) % period == 0
         elif policy == "certified":
             PPc = P @ P; gemm += 1
-            keep, g = cert_skip(P, PPc - P, eps, tau); guard += g; do = not keep
+            keep, g = cert_skip(P, PPc - P, eps, tau, pn_old=pn_old); guard += g; do = not keep
         elif policy == "purify":
             P2 = P @ P; P = 3 * P2 - 2 * (P2 @ P); P = 0.5 * (P + P.T); gemm += 2; npur += 1
         elif policy == "cert_purify":
             e0 = eps
             for it in range(4):
                 PPc = P @ P; gemm += 1
-                keep, g = cert_skip(P, PPc - P, e0, tau); guard += g; e0 = 0.0
+                keep, g = cert_skip(P, PPc - P, e0, tau, pn_old=pn_old if it == 0 else None); guard += g; e0 = 0.0
                 if keep:
                     break
                 if it == 3 or g:

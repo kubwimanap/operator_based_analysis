@@ -1,0 +1,50 @@
+[
+ {
+  "problem": "chain, n = 400",
+  "gap": 0.47754487756134933,
+  "iterations": 10,
+  "error_bound_from": 6,
+  "count_certified_from": 7,
+  "ratio_first": 1.098299733279534,
+  "ratio_next": 1.0073591492894847,
+  "violations": 1,
+  "worst_excess": 2.841537850491829e-15,
+  "cost_ratio_eig_over_cert": 4.1346936978129945
+ },
+ {
+  "problem": "chain, n = 1000",
+  "gap": 0.3735411687534338,
+  "iterations": 11,
+  "error_bound_from": 6,
+  "count_certified_from": 7,
+  "ratio_first": 1.635224570743041,
+  "ratio_next": 1.0429889793617484,
+  "violations": 2,
+  "worst_excess": 5.955991745354459e-15,
+  "cost_ratio_eig_over_cert": 5.013211857754017
+ },
+ {
+  "problem": "lattice, n = 400",
+  "gap": 0.010106247851294709,
+  "iterations": 23,
+  "error_bound_from": 17,
+  "count_certified_from": 18,
+  "ratio_first": 1.1606373912236143,
+  "ratio_next": 1.0470728757839403,
+  "violations": 2,
+  "worst_excess": 1.1692021110651252e-13,
+  "cost_ratio_eig_over_cert": 3.6128643390566264
+ },
+ {
+  "problem": "lattice, n = 900",
+  "gap": 0.004187431241577753,
+  "iterations": 25,
+  "error_bound_from": 19,
+  "count_certified_from": 20,
+  "ratio_first": 1.2069218505216996,
+  "ratio_next": 1.0591771679291604,
+  "violations": 2,
+  "worst_excess": 1.012804197424877e-13,
+  "cost_ratio_eig_over_cert": 4.192700594406142
+ }
+]
