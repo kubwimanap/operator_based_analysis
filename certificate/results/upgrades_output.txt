@@ -1,0 +1,19 @@
+=== Experiment 1A: Exact Oblique Idempotents vs Matched Projection (n=100, p=10, 30 seeds) ===
+Max ||B||_2: 4.55, Max ||P_sym(B) - m(B)||_F: 5.88e-15, Max formula rel diff: 3.63e-16
+=== Experiment 1B: 900 General Non-Symmetric Approximate Projectors (n=100, p=10) ===
+Total: 900, Certified: 900, Violations: 0, Max rel width (eps=1e-2): 1.68e-02, Mean UB/dist (eps=1e-1): 1.0553
+
+=== Experiment 2: Self-Consistent Nonlinear Fock Objective (n=64, p=10, 30 seeds, trace-Rayleigh shift) ===
+  Always re-project (no shift) | Conv 30/30 | Iter 144.6 | Eig 143.6 | Work   936 | Max dp  8.04e-15 | Max SubErr 1.44e-10
+  Always re-project (+ shift)  | Conv 30/30 | Iter 144.6 | Eig 143.6 | Work   936 | Max dp  7.63e-15 | Max SubErr 1.44e-10
+  Certified + shift            | Conv 30/30 | Iter 144.6 | Eig  70.1 | Work   748 | Max dp  9.98e-11 | Max SubErr 1.44e-10
+  A priori + shift             | Conv 30/30 | Iter 144.6 | Eig  70.8 | Work   608 | Max dp  1.68e-10 | Max SubErr 1.44e-10
+  Every 10th (+ shift)         | Conv 30/30 | Iter 144.7 | Eig  13.9 | Work   352 | Max dp  6.41e-01 | Max SubErr 1.52e-10
+  Every 10th (no shift)        | Conv  0/30 | Iter   7.0 | Eig   0.0 | Work    14 | Max dp  1.29e+03 | Max SubErr 2.09e+00
+  Purify every step (+ shift)  | Conv 30/30 | Iter 144.6 | Eig   0.0 | Work   577 | Max dp  3.45e-02 | Max SubErr 1.44e-10
+
+=== Experiment 3: Threshold-Truncated Canonical Purification (Chain n=400, ne=200) ===
+  thresh=0e+00 (gap=0.930): iters=10, boundFrom=5, rankFrom=6, nnz=100.0%, |trX-ne|=8.5e-14, rank=200, ||X-PX||_F=5.18e-14, phi(rho+)=8.95e-12, ||PX-P*||_F=4.13e-14, ||X-P*||_F=5.79e-14
+  thresh=1e-06 (gap=0.930): iters=10, boundFrom=5, rankFrom=6, nnz=15.8%, |trX-ne|=0.0e+00, rank=200, ||X-PX||_F=2.33e-05, phi(rho+)=2.33e-05, ||PX-P*||_F=6.20e-05, ||X-P*||_F=6.63e-05
+  thresh=1e-05 (gap=0.930): iters=10, boundFrom=5, rankFrom=6, nnz=12.0%, |trX-ne|=1.4e-13, rank=200, ||X-PX||_F=2.37e-04, phi(rho+)=2.37e-04, ||PX-P*||_F=6.22e-04, ||X-P*||_F=6.66e-04
+  thresh=1e-04 (gap=0.930): iters=10, boundFrom=5, rankFrom=6, nnz=8.2%, |trX-ne|=1.1e-13, rank=200, ||X-PX||_F=2.23e-03, phi(rho+)=2.23e-03, ||PX-P*||_F=6.38e-03, ||X-P*||_F=6.76e-03

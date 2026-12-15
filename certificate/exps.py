@@ -1,17 +1,16 @@
 """
 Reproducible experiments for
-"Idempotency residuals as sharp certificates of distance to the Grassmann manifold"
-(Kubwimana, Reddy, Mkenyeleye).
+"Sharp residual certificates for approximate orthogonal projectors: density-matrix purification and lazy re-projection" (Kubwimana, Reddy, Mkenyeleye).
 
 Usage:  python exps.py <experiment> [--seeds 30]
-Experiments: cert, sharp, sens, floor, computed, lazy_counts, lazy_time, all
+Experiments: cert, sharp, sens, floor, computed, bench, sens_alg, trace, lazy_counts, lazy_time, all
 Each experiment writes results/<name>.json. All randomness is seeded.
 """
 import argparse, json, time, os, sys
 import numpy as np
 
 U64 = 2.0 ** -53            # unit roundoff, IEEE double
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -38,14 +37,17 @@ def fp_floor(A, u=U64):
     return (1 + u) * gamma(n, u) * np.linalg.norm(A) ** 2
 
 
-def cert_skip(P, R, eps, tau, u=U64):
-    """Certified test of Proposition 5.2: True if the iterate may be kept (no re-projection).
-    Includes the rounding of the norms, of the scalar operations and the rank guard of Lemma 5.1."""
+def cert_skip(P, R, eps, tau, u=U64, pn_old=None):
+    """Certified test of line 5 of Algorithm 1 (Proposition 5.2): True if the iterate may be kept.
+    P is the new iterate P_{k+1}, R its computed residual, eps = e_k the computed norm of the step,
+    pn_old = p_k the computed Frobenius norm of the previous iterate P_k (if None, the norm of P is used).
+    Both tests use the factor 1 - gamma_20 of the manuscript (v1.1.0; v1.0.0 omitted it in the rank guard)."""
     n = P.shape[0]
-    rh = float(np.linalg.norm(R)); ah = float(np.sum(P * P)); pn = float(np.sqrt(ah))
+    rh = float(np.linalg.norm(R)); ah = float(np.sum(P * P))
+    pn = float(np.sqrt(ah)) if pn_old is None else float(pn_old)
     rho_plus = (rh / (1 - gamma(n * n + 1, u)) + (1 + u) * gamma(n, u) * ah / (1 - gamma(n * n, u))) / (1 - u)
     ok_cert = rho_plus <= (1 - gamma(20, u)) * tau * (1 - tau)
-    ok_rank = eps * (1 + gamma(n * n + 1, u)) + 3 * u * (pn + eps) < 0.5 - tau
+    ok_rank = eps * (1 + gamma(n * n + 1, u)) + 3 * u * (pn + eps) < (1 - gamma(20, u)) * (0.5 - tau)
     return ok_cert and ok_rank, ok_cert and not ok_rank
 
 
@@ -312,6 +314,7 @@ def lazy_rgd(A, p, P0, t, tau, policy, shift, tol, maxit, Pstar, rng, monitor=Tr
         eps = np.linalg.norm(E)
         if eps / t < tol:
             break
+        pn_old = float(np.linalg.norm(P))
         P = P + E
         P = 0.5 * (P + P.T)
         if policy == "always":
@@ -321,7 +324,7 @@ def lazy_rgd(A, p, P0, t, tau, policy, shift, tol, maxit, Pstar, rng, monitor=Tr
             do = beta > tau
         else:
             R = P @ P - P; ngemm_cert += 1
-            keep, _ = cert_skip(P, R, eps, tau)
+            keep, _ = cert_skip(P, R, eps, tau, pn_old=pn_old)
             do = not keep
         if do:
             w, V = np.linalg.eigh(P); Q = V[:, -p:]; P = Q @ Q.T; neig += 1; beta = 0.0
@@ -409,11 +412,12 @@ def exp_trace(seeds=1, prob="syn_300_0.1", tau=1e-10):
             E = t * (G + G.T); eps = np.linalg.norm(E)
             if eps / t < 1e-10:
                 break
+            pn_old = float(np.linalg.norm(P))
             P = 0.5 * ((P + E) + (P + E).T)
             if pol == "apriori":
                 beta += eps ** 2 / np.sqrt(2); do = beta > tau
             else:
-                keep, _ = cert_skip(P, P @ P - P, eps, tau); do = not keep
+                keep, _ = cert_skip(P, P @ P - P, eps, tau, pn_old=pn_old); do = not keep
             if do:
                 w, V = np.linalg.eigh(P); Q = V[:, -p:]; P = Q @ Q.T; neig += 1; beta = 0.0
                 if sh:
@@ -448,6 +452,7 @@ def lazy_rgd_p(A, p, P0, eta, tau, policy, shift, tol, maxit, Pstar, rng, dtype=
         if eps / eta < tol:
             conv = True
             break
+        pn_old = float(np.linalg.norm(P))
         P = P + E; P = (P + P.T) / dtype(2)
         if policy == "always":
             do = True
@@ -455,7 +460,7 @@ def lazy_rgd_p(A, p, P0, eta, tau, policy, shift, tol, maxit, Pstar, rng, dtype=
             beta += eps ** 2 / np.sqrt(2); do = beta > tau
         else:
             R = P @ P - P
-            keep, _ = cert_skip(P, R, eps, tau, u)
+            keep, _ = cert_skip(P, R, eps, tau, u, pn_old=pn_old)
             do = not keep
         if do:
             w, V = np.linalg.eigh(P); Q = V[:, -p:]; P = Q @ Q.T; neig += 1; beta = 0.0

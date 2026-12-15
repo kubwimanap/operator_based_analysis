@@ -1,0 +1,28 @@
+{
+ "stored": {
+  "QR_of_A": 7.215704650428684e-15,
+  "orthonormality_drift": 2.6415868668531374e-15,
+  "P_minus_QQt": 8.234490837308127e-15,
+  "trace": 10.000000000000002,
+  "rho": 3.3144299815207034e-15,
+  "delta_exact": 3.63512672583769e-15,
+  "rho_plus": 1.1433673244416451e-13,
+  "certified_bound_phi_rho_plus": 1.143367324441776e-13,
+  "eta_fl": 1.1102230246251687e-13
+ },
+ "prop45": {
+  "rank_one_rho_over_eps2": 0.707106781185542,
+  "predicted_rank_one": 0.7071067811865475,
+  "equal_sv_rho_over_eps2": 0.22360679774553083,
+  "predicted_equal_sv": 0.22360679774997896,
+  "delta": 2.2360567972580615e-05,
+  "sqrt2_psi_rho_over_sqrt2": 2.2360326232342402e-05,
+  "psi_rho": 2.236017979691253e-05
+ },
+ "gaussian_scaling": {
+  "predicted": 0.23687784005919826,
+  "mean": 0.23667966126508827,
+  "sd": 0.002431122479907685,
+  "draws": 2000
+ }
+}
